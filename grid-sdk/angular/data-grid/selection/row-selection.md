@@ -461,14 +461,12 @@ The following example demonstrates clearing row selection by calling the `clearR
 
 The Grid provides methods to programmatically deselect rows without requiring user interaction. This is useful when implementing custom selection logic, clearing selections based on business rules, or responding to application events.
 
-The Grid offers two methods for deselecting rows:
 
-- [deselectRow](https://ej2.syncfusion.com/angular/documentation/api/grid/selection#deselectrow): Deselects a single row by passing its row index.
-- [deselectRows](https://ej2.syncfusion.com/angular/documentation/api/grid/selection#deselectrows): Deselects multiple rows by passing an array of row indexes.
+### Deselect a single row
 
-> The deselection methods work only when row selection is enabled with [selectionSettings.mode](https://ej2.syncfusion.com/angular/documentation/api/grid/selectionSettings#mode) set to `Row` or `Both`. Both `Single` and `Multiple` selection types are supported. The methods use **view row indexes** (not record keys), and deselection is ignored during editing mode.
+To deselect a single row, use the [deselectRow](https://ej2.syncfusion.com/angular/documentation/api/grid/selection#deselectrow) method. This method deselects a specific row by passing its row index.
 
-The following example demonstrates deselecting rows programmatically:
+The following example demonstrates deselecting a single row by calling the `deselectRow` method in the button click event and passing the row index as an argument:
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -481,6 +479,24 @@ The following example demonstrates deselecting rows programmatically:
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/deselect-row-single" %}
+
+### Deselect multiple rows
+
+To deselect multiple rows, use the [deselectRows](https://ej2.syncfusion.com/angular/documentation/api/grid/selection#deselectrows) method. This method deselects multiple rows by passing an array of row indexes.
+
+The following example demonstrates deselecting multiple rows by calling the `deselectRows` method in the button click event and passing an array of row indexes as arguments:
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/deselect-row-multiple/src/app.component.ts %}
+{% endhighlight %}
+
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/deselect-row-multiple/src/main.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/deselect-row-multiple" %}
 
 ## Row selection events
 

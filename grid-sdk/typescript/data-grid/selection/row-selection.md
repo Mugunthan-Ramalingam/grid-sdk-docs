@@ -479,14 +479,12 @@ The following example demonstrates how to clear row selection by calling the [cl
 
 The Grid provides methods to programmatically deselect rows without requiring user interaction. This is useful when implementing custom selection logic, clearing selections based on business rules, or responding to application events.
 
-The Grid offers two methods for deselecting rows:
 
-- [deselectRow](../../api/grid/selection#deselectrow): Deselects a single row by passing its row index.
-- [deselectRows](../../api/grid/selection#deselectrows): Deselects multiple rows by passing an array of row indexes.
+### Deselect a single row
 
-> The deselection methods work only when row selection is enabled with [selectionSettings.mode](../../api/grid/selectionSettings#mode) property set to **Row** or **Both**. Both **Single** and **Multiple** selection types are supported. The methods use **view row indexes** (not record keys), and deselection is ignored during editing mode.
+To deselect a single row, use the [deselectRow](../../api/grid/selection#deselectrow) method and pass the row index as an argument.
 
-The following example demonstrates deselecting rows programmatically:
+In the following example, all row checkboxes are selected when the Grid loads. Enter a row index and click the button to deselect that row using the `deselectRow` method:
 
  {% if page.publishingplatform == "typescript" %}
 
@@ -513,6 +511,39 @@ The following example demonstrates deselecting rows programmatically:
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/deselect-row-single" %}
+{% endif %}
+
+### Deselect multiple rows
+
+To deselect multiple rows, use the [deselectRows](../../api/grid/selection#deselectrows) method and pass an array of row indexes as an argument.
+
+In the following example, all row checkboxes are selected when the Grid loads. Click a button to deselect the rows at the specified indexes using the `deselectRows` method:
+
+{% if page.publishingplatform == "typescript" %}
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/grid-sdk/typescript/grid/deselect-row-multiple/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/typescript/grid/deselect-row-multiple/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/deselect-row-multiple" %}
+
+{% elsif page.publishingplatform == "javascript" %}
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/grid-sdk/typescript/grid/deselect-row-multiple/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/typescript/grid/deselect-row-multiple/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/deselect-row-multiple" %}
 {% endif %}
 
 ## Row selection events 

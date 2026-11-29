@@ -270,14 +270,27 @@ The following example demonstrates how to clear row selection by calling the `cl
 
 The Grid provides methods to programmatically deselect rows without requiring user interaction. This is useful when implementing custom selection logic, clearing selections based on business rules, or responding to application events.
 
-The Grid offers two methods for deselecting rows:
 
-- `deselectRow`: Deselects a single row by passing its row index.
-- `deselectRows`: Deselects multiple rows by passing an array of row indexes.
+### Deselect a single row
 
-> The deselection methods work only when row selection is enabled with [selectionSettings.Mode](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Grids.GridSelectionSettings.html#Syncfusion_EJ2_Grids_GridSelectionSettings_Mode) property set to **Row** or **Both**. Both **Single** and **Multiple** selection types are supported. The methods use **view row indexes** (not record keys), and deselection is ignored during editing mode.
+To deselect a single row, use the `deselectRow` method and pass the row index as an argument.
 
-The following example demonstrates deselecting rows programmatically:
+In the following example, all row checkboxes are selected when the Grid loads. Enter a row index and click the button to deselect that row using the `deselectRow` method:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/grid-sdk/asp-net-mvc/grid/selection/row-single-deselection/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="row-selection.cs" %}
+{% include code-snippet/grid-sdk/asp-net-mvc/grid/selection/row-single-deselection/row-selection.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+### Deselect multiple rows
+
+To deselect multiple rows, use the `deselectRows` method and pass an array of row indexes as an argument.
+
+In the following example, all row checkboxes are selected when the Grid loads. Click a button to deselect the rows at the specified indexes using the `deselectRows` method:
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

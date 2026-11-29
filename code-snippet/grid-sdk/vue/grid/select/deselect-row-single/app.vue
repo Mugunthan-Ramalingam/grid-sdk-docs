@@ -1,12 +1,14 @@
 <template>
   <div id="app">
-    <div style="padding: 20px 0px 0px 0px">
-      <ejs-button @click='deselectRow'>Deselect Row at Index 2</ejs-button>
+    <div style="padding: 10px 0px 20px 0px">
+      <label for="rowIndex">Enter the row index: </label>
+      <input id="rowIndex" type="number" v-model.number="rowIndex" min="0" :max="data.length - 1">
+      <ejs-button @click="deselectRow">Deselect Row</ejs-button>
     </div>
     <div style="padding: 20px 0px 0px 0px">
-      <ejs-grid ref="grid" :dataSource='data' :selectedRowIndex=1 allowPaging=true 
-      :selectionSettings='selectionOptions' :pageSettings='pageOptions'>
+      <ejs-grid ref="grid" :dataSource="data" :selectionSettings="selectionOptions" :dataBound="dataBound" height="315">
         <e-columns>
+          <e-column type="checkbox" width="50"></e-column>
           <e-column field='OrderID' headerText='Order ID' textAlign='Right'
           width=120></e-column>
           <e-column field='CustomerID' headerText='Customer ID' width=120>
@@ -21,7 +23,7 @@
   </div>
 </template>
 <script>
-import { GridComponent, ColumnsDirective, ColumnDirective, Page } from "@syncfusion/ej2-vue-grids";
+import { GridComponent, ColumnsDirective, ColumnDirective } from "@syncfusion/ej2-vue-grids";
 import { ButtonComponent } from "@syncfusion/ej2-vue-buttons";
 import { data } from "./datasource.js";
 export default {
@@ -35,17 +37,24 @@ components: {
   data() {
     return {
       data: data,
-      selectionOptions: { mode: "Row", type: "Multiple" },
-      pageOptions: { pageSize: 5 },
+      rowIndex: 0,
+      initialSelectionSet: false,
+      selectionOptions: { mode: "Row", type: "Multiple", checkboxOnly: true },
     };
   },
   methods: {
-    deselectRow() {
-      this.$refs.grid.ej2Instances.selectionModule.deselectRow(2);
+    dataBound() {
+      if (!this.initialSelectionSet) {
+        this.initialSelectionSet = true;
+        this.$refs.grid.ej2Instances.selectRows(this.data.map((_, index) => index));
+      }
     },
-  },
-  provide: {
-    grid: [Page]
+    deselectRow() {
+      const rowIndex = Number(this.rowIndex);
+      if (this.rowIndex !== "" && Number.isInteger(rowIndex) && rowIndex >= 0 && rowIndex < this.data.length) {
+        this.$refs.grid.ej2Instances.selectionModule.deselectRow(rowIndex);
+      }
+    },
   },
 };
 </script>

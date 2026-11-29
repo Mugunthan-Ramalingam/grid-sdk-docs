@@ -1,20 +1,23 @@
 import { data } from './datasource';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
-import { GridComponent, GridModule, PageService, PageSettingsModel, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
+import { GridComponent, GridModule, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 
 @Component({
-    imports: [ GridModule, ButtonModule ],
-    providers: [PageService],
+    imports: [GridModule, ButtonModule],
     standalone: true,
     selector: 'app-root',
-    template: `<div style="padding: 20px 0px 0px 0px">
-                <button ejs-button id="button" (click)='deselectRows()'>Deselect Rows at Index 1, 2, 3</button>
+    template: `<div style="padding: 10px 0px 20px 0px">
+                <button ejs-button class="btn" (click)="deselectRows([1, 3])">Deselect [1, 3]</button>
+                <button ejs-button class="btn" (click)="deselectRows([0, 2])">Deselect [0, 2]</button>
+                <button ejs-button class="btn" (click)="deselectRows([2, 4])">Deselect [2, 4]</button>
+                <button ejs-button class="btn" (click)="deselectRows([0, 4])">Deselect [0, 4]</button>
                 </div>
                 <div style="padding: 20px 0px 0px 0px">
-                    <ejs-grid #grid [dataSource]='data' allowPaging=true 
-                    [selectionSettings]='selectionOptions' [pageSettings]='pageOptions'>
+                    <ejs-grid #grid [dataSource]='data' [selectionSettings]='selectionOptions'
+                    (dataBound)='onDataBound()'>
                         <e-columns>
+                            <e-column type="checkbox" width="50"></e-column>
                             <e-column field='OrderID' headerText='Order ID' textAlign='Right'
                             width=120></e-column>
                             <e-column field='CustomerID' headerText='Customer ID' width=120>
@@ -31,17 +34,25 @@ export class AppComponent implements OnInit {
 
     public data?: Object[];
     public selectionOptions?: SelectionSettingsModel;
-    public pageOptions?: PageSettingsModel;
 
     @ViewChild('grid')
     public grid?: GridComponent;
 
+    private initialSelectionSet = false;
+
     ngOnInit(): void {
         this.data = data;
-        this.selectionOptions = { mode: 'Row', type: 'Multiple' };
-        this.pageOptions = { pageSize: 5 };
+        this.selectionOptions = { mode: 'Row', type: 'Multiple', checkboxOnly: true };
     }
-    deselectRows(): void {
-        (this.grid as GridComponent).selectionModule.deselectRows([1, 2, 3]);
+
+    onDataBound(): void {
+        if (!this.initialSelectionSet && this.data) {
+            this.initialSelectionSet = true;
+            this.grid?.selectRows(this.data.map((_, index) => index));
+        }
+    }
+
+    deselectRows(rowIndexes: number[]): void {
+        this.grid?.selectionModule.deselectRows(rowIndexes);
     }
 }

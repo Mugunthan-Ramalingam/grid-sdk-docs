@@ -1,18 +1,23 @@
-import { Grid, Page, Selection } from '@syncfusion/ej2-grids';
+import { Grid, Selection } from '@syncfusion/ej2-grids';
 import { Button } from '@syncfusion/ej2-buttons';
 import { data } from './datasource';
 
-Grid.Inject(Page, Selection);
+Grid.Inject(Selection);
 
 let grid;
+let initialSelectionSet = false;
 
-const gridElement = document.getElementById('Grid');
 grid = new Grid({
     dataSource: data,
-    allowPaging: true,
-    pageSettings: { pageSize: 5 },
-    selectionSettings: { type: 'Multiple', mode: 'Row' },
+    selectionSettings: { type: 'Multiple', mode: 'Row', checkboxOnly: true },
+    dataBound: function () {
+        if (!initialSelectionSet) {
+            initialSelectionSet = true;
+            grid.selectRows(data.map((_, index) => index));
+        }
+    },
     columns: [
+        { type: 'checkbox', width: 50 },
         { field: 'OrderID', headerText: 'Order ID', width: 120, textAlign: 'Right' },
         { field: 'CustomerID', headerText: 'Customer ID', width: 120 },
         { field: 'ShipCountry', headerText: 'Ship Country', width: 130 },
@@ -22,7 +27,23 @@ grid = new Grid({
 
 grid.appendTo('#Grid');
 
-const button = new Button({ cssClass: 'e-outline' }, '#button');
-button.element.onclick = () => {
-    grid.selectionModule.deselectRows([1, 2, 3]);
+const deselectionGroups = [
+    [1, 3],
+    [0, 2],
+    [2, 4],
+    [0, 5],
+    [1, 6],
+    [0, 7, 8],
+    [1, 9, 10],
+    [4, 7, 12],
+    [2, 5, 6]
+];
+
+deselectionGroups.forEach((rowIndexes, index) => {
+    const buttonId = `deselectRows${index + 1}`;
+    const button = new Button({ content: `Deselect [${rowIndexes.join(', ')}]` }, `#${buttonId}`);
+    button.element.onclick = () => {
+        grid.selectionModule.deselectRows(rowIndexes);
+    };
+});
 };

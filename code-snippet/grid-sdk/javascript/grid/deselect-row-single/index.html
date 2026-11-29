@@ -3,12 +3,14 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Deselect Row Single</title>
+    <title>Deselect a Single Row</title>
     <link rel="stylesheet" href="index.css" />
 </head>
 <body>
     <div style="padding: 20px 0px 0px 0px">
-        <button id="button">Deselect Row at Index 2</button>
+        <label for="rowIndex">Enter the row index:</label>
+        <input id="rowIndex" type="number" min="0" value="0" required>
+        <button id="button"></button>
     </div>
     <div style="padding: 20px 0px 0px 0px">
         <div id="Grid"></div>
