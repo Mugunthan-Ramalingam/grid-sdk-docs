@@ -1,8 +1,12 @@
 <template>
   <div id="app">
     <ejs-grid :dataSource="data" :allowFiltering="true" :filterSettings="filterSettings"
+<<<<<<< HEAD
       :allowSorting="true" :allowSelection="true" :selectionSettings="selectionSettings"
       :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
+=======
+      :allowSorting="true" :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
       <e-columns>
         <e-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" :isPrimaryKey="true"></e-column>
         <e-column field="ProductName" headerText="Product Name" width="160"></e-column>
@@ -20,7 +24,10 @@ import {
   ColumnsDirective,
   ColumnDirective,
   Filter,
+<<<<<<< HEAD
   Selection,
+=======
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
   Sort,
   StatusBar
 } from "@syncfusion/ej2-vue-grids";
@@ -37,7 +44,10 @@ export default {
     return {
       data: products,
       filterSettings: { type: "Excel" },
+<<<<<<< HEAD
       selectionSettings: { mode: "Row", type: "Multiple" },
+=======
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
       statusBarSettings: {
         items: [
           {
@@ -47,6 +57,7 @@ export default {
             statusPanelParams: {
               template: (context) => {
                 const panel = document.createElement("div");
+<<<<<<< HEAD
                 panel.textContent = "Total Data Count: " + context.totalCount;
                 panel.style.color = "#2563eb";
                 return panel;
@@ -62,6 +73,9 @@ export default {
                 const panel = document.createElement("div");
                 panel.textContent = "Selected Rows: " + context.selectedCount;
                 panel.style.color = "#ef4444";
+=======
+                panel.textContent = "Total Revenue: " + context.totalCount;
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
                 return panel;
               }
             }
@@ -71,7 +85,11 @@ export default {
     };
   },
   provide: {
+<<<<<<< HEAD
     grid: [Filter, Selection, Sort, StatusBar]
+=======
+    grid: [Filter, Sort, StatusBar]
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
   }
 };
 </script>

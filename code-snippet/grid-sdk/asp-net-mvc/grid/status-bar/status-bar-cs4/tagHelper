@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 <ejs-grid id="Grid" dataSource="@ViewBag.datasource" height="320" allowFiltering="true" allowSorting="true" allowSelection="true" created="created">
     <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
     <e-grid-selectionsettings mode="Row" type="Multiple"></e-grid-selectionsettings>
+=======
+<ejs-grid id="Grid" dataSource="@ViewBag.datasource" height="320" allowFiltering="true" allowSorting="true" created="created">
+    <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
     <e-grid-columns>
         <e-grid-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" isPrimaryKey="true"></e-grid-column>
         <e-grid-column field="ProductName" headerText="Product Name" width="160"></e-grid-column>
@@ -19,6 +24,7 @@
             var grid = document.getElementById("Grid").ej2_instances[0];
             grid.enableStatusBar = true;
             grid.statusBarSettings = {
+<<<<<<< HEAD
                 items: [
                     {
                         key: "custom",
@@ -47,6 +53,20 @@
                         }
                     }
                 ]
+=======
+                items: [{
+                    key: "custom",
+                    type: "Custom",
+                    position: "Right",
+                    statusPanelParams: {
+                        template: function (context) {
+                            var panel = document.createElement("div");
+                            panel.textContent = "Total Revenue: " + context.totalCount;
+                            return panel;
+                        }
+                    }
+                }]
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
             };
             grid.dataBind();
         }

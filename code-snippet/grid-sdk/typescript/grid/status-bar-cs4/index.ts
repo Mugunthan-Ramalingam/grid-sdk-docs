@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Grid, Filter, Selection, Sort, StatusBar } from '@syncfusion/ej2-grids';
 import { groceryProducts } from './datasource.ts';
 
@@ -11,6 +12,18 @@ const grid = new Grid({
   allowSorting: true,
   allowSelection: true,
   selectionSettings: { mode: 'Row', type: 'Multiple' },
+=======
+import { Grid, Filter, Sort, StatusBar } from '@syncfusion/ej2-grids';
+import { groceryProducts } from './datasource.ts';
+
+Grid.Inject(Filter, Sort, StatusBar);
+
+const grid = new Grid({
+  dataSource: groceryProducts,
+  allowFiltering: true,
+  filterSettings: { type: 'Excel' },
+  allowSorting: true,
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
   enableStatusBar: true,
   statusBarSettings: {
     items: [
@@ -21,6 +34,7 @@ const grid = new Grid({
         statusPanelParams: {
           template: (context: { totalCount: number }): HTMLElement => {
             const panel = document.createElement('div');
+<<<<<<< HEAD
             panel.textContent = 'Total Data Count: ' + context.totalCount;
             panel.style.color = '#2563eb';
             return panel;
@@ -36,6 +50,9 @@ const grid = new Grid({
             const panel = document.createElement('div');
             panel.textContent = 'Selected Rows: ' + context.selectedCount;
             panel.style.color = '#ef4444';
+=======
+            panel.textContent = 'Total Revenue: ' + context.totalCount;
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
             return panel;
           }
         }

@@ -1,16 +1,25 @@
 ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grids.StatusBar);
+<<<<<<< HEAD
 var isInitial = true;
 var grid = new ej.grids.Grid({
   dataSource: data,
   height: 320,
   allowFiltering: true,
   filterSettings: { type: 'Excel', columns: [{ field: 'PaymentStatus', operator: 'equal', value: 'Paid' }] },
+=======
+
+var grid = new ej.grids.Grid({
+  dataSource: data,
+  allowFiltering: true,
+  filterSettings: { type: 'Excel' },
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
   allowSorting: true,
   allowSelection: true,
   selectionSettings: { mode: 'Row', type: 'Multiple' },
   enableStatusBar: true,
   statusBarSettings: {
     items: [
+<<<<<<< HEAD
       { key: 'filteredTotalRows', type: 'TotalAndFilteredRowCount', position: 'Right' },
       { key: 'selectedCount', type: 'SelectedRowCount', position: 'Right' }
     ]
@@ -30,6 +39,22 @@ var grid = new ej.grids.Grid({
       isInitial = false;
     }
   }
+=======
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Left' },
+      { key: 'filteredRows', type: 'FilteredRowCount', position: 'Left' },
+      { key: 'filteredTotalRows', type: 'TotalAndFilteredRowCount', position: 'Right' },
+      { key: 'selectedCount', type: 'SelectedRowCount', position: 'Center' }
+    ]
+  },
+  columns: [
+    { field: 'ProductID', headerText: 'Product ID', textAlign: 'Right', width: 120 },
+    { field: 'ProductName', headerText: 'Product Name', width: 160 },
+    { field: 'Category', headerText: 'Category', width: 140 },
+    { field: 'PurchasePrice', headerText: 'Purchase Price', format: 'C2', textAlign: 'Right', width: 140 },
+    { field: 'SellingPrice', headerText: 'Selling Price', format: 'C2', textAlign: 'Right', width: 140 },
+    { field: 'AvailableStock', headerText: 'Available Stock', textAlign: 'Right', width: 150 }
+  ]
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 });
 
 grid.appendTo('#Grid');

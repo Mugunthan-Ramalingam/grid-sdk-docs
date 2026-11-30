@@ -1,7 +1,11 @@
 <template>
   <div id="app">
     <ejs-grid :dataSource="data" :allowFiltering="true" :filterSettings="filterSettings"
+<<<<<<< HEAD
       :allowSorting="true" :allowPaging="true" :allowSelection="true" :selectionSettings="selectionSettings"
+=======
+      :allowSorting="true" :allowSelection="true" :selectionSettings="selectionSettings"
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
       :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
       <e-columns>
         <e-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" :isPrimaryKey="true"></e-column>
@@ -21,7 +25,10 @@ import {
   ColumnDirective as EColumn,
   ColumnsDirective as EColumns,
   Filter,
+<<<<<<< HEAD
   Page,
+=======
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
   Selection,
   Sort,
   StatusBar
@@ -29,12 +36,17 @@ import {
 import { data } from "./datasource.js";
 
 const filterSettings = { type: "Excel" };
+<<<<<<< HEAD
 const selectionSettings = { mode: "Cell", type: "Multiple", cellSelectionMode: "Box" };
+=======
+const selectionSettings = { mode: "Cell", type: "Multiple" };
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 const statusBarSettings = {
   items: [
     {
       key: "selectedAgg",
       type: "SelectedCellAggregates",
+<<<<<<< HEAD
       position: "Center",
       statusPanelParams: { aggregateFunctions: ["Avg", "Max", "Max"] }
     },
@@ -43,4 +55,13 @@ const statusBarSettings = {
 };
 
 provide("grid", [Filter, Selection, Sort, Page, StatusBar]);
+=======
+      position: "Right",
+      statusPanelParams: { aggregateFunctions: ["Avg", "Sum", "Max"] }
+    }
+  ]
+};
+
+provide("grid", [Filter, Selection, Sort, StatusBar]);
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 </script>

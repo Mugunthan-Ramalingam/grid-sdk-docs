@@ -1,19 +1,33 @@
+<<<<<<< HEAD
 import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Page, Selection, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
+=======
+import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Selection, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 import * as React from 'react';
 import { data } from './datasource';
 
 function App() {
+<<<<<<< HEAD
   const selectionSettings = { type: 'Multiple', mode: 'Cell', cellSelectionMode: 'Box' };
+=======
+  const selectionSettings = { type: 'Multiple', mode: 'Cell' };
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
   const filterSettings = { type: 'Excel' };
   const statusBarSettings = {
     items: [
       {
         key: 'selectedAgg',
         type: 'SelectedCellAggregates',
+<<<<<<< HEAD
         position: 'Center',
         statusPanelParams: { aggregateFunctions: ['Avg', 'Max', 'Max'] }
       },
       { key: 'totalRows', type: 'TotalRowCount', position: 'Right' }
+=======
+        position: 'Right',
+        statusPanelParams: { aggregateFunctions: ['Avg', 'Sum', 'Max'] }
+      }
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
     ]
   };
 
@@ -25,7 +39,10 @@ function App() {
         allowFiltering={true}
         filterSettings={filterSettings}
         allowSorting={true}
+<<<<<<< HEAD
         allowPaging={true}
+=======
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
         allowSelection={true}
         selectionSettings={selectionSettings}
         enableStatusBar={true}
@@ -39,7 +56,11 @@ function App() {
           <ColumnDirective field='SellingPrice' headerText='Selling Price' width='140' format='C2' textAlign='Right' />
           <ColumnDirective field='AvailableStock' headerText='Available Stock' width='150' textAlign='Right' />
         </ColumnsDirective>
+<<<<<<< HEAD
         <Inject services={[Filter, Selection, Sort, Page, StatusBar]} />
+=======
+        <Inject services={[Filter, Selection, Sort, StatusBar]} />
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
       </GridComponent>
     </div>
   );

@@ -18,7 +18,16 @@ The Status Bar updates automatically when grid data, filtering, or selection cha
 
 Enable the Status Bar by setting `enableStatusBar` to **true** and configure built-in panels through `statusBarSettings.items`.
 
+<<<<<<< HEAD
 The following example demonstrates built-in panel rendering and panel placement.
+=======
+The following example shows the basic Status Bar layout:
+
+- `TotalRowCount` on the **Left**
+- `FilteredRowCount` on the **Left**
+- `TotalAndFilteredRowCount` on the **Right**
+- `SelectedRowCount` in the **Center**
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -33,6 +42,26 @@ The following example demonstrates built-in panel rendering and panel placement.
 
 ## Built-in Panels
 
+<<<<<<< HEAD
+=======
+The following example demonstrates built-in panel rendering and panel placement.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/grid-sdk/typescript/grid/status-bar-cs2/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/typescript/grid/status-bar-cs2/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/status-bar-cs2" %}
+
+The Status Bar renders built-in panels by reading each item in `statusBarSettings.items`.
+
+### Status Bar Item Rendering
+
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 The Status Bar renders built-in panels by reading each item in `statusBarSettings.items`.
 
 ### Status Bar Item Rendering
@@ -61,6 +90,7 @@ Each panel is registered using the configured `key`, which enables runtime acces
 
 ## Aggregates Panel
 
+<<<<<<< HEAD
 The `SelectedCellAggregates` panel displays aggregate values for selected numeric cells. Enable cell selection and select multiple cells to view aggregate values in the Status Bar. Use the `aggregateFunctions` property within `statusPanelParams` to specify the aggregates to display, such as Sum, Avg, Min, Max, or Count. The Status Bar dynamically updates the configured aggregate values based on the selected cells.
 
 The following example demonstrates displaying selected cell aggregates in the Status Bar. The `aggregateFunctions` property in `statusPanelParams` configures `Avg`, `Min`, and `Max` aggregates for the selected cells.
@@ -86,6 +116,9 @@ For example:
 - `85.25%`
 
 The following example demonstrates formatting the total row count by using the `valueFormatter` property. The formatter converts the row count value to a locale-specific string.
+=======
+The `SelectedCellAggregates` panel displays aggregate values for selected numeric cells. Enable cell selection, select multiple cells, and the Status Bar updates with values such as Sum, Average, Min, Max, or Count.
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -98,11 +131,39 @@ The following example demonstrates formatting the total row count by using the `
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/status-bar-cs3" %}
 
+<<<<<<< HEAD
 ## Custom Panel
 
 Create a custom Status Bar panel when you need to display application-specific information. Register the custom panel in `statusBarSettings.items` and use the `statusPanelParams` property to define a custom template and render your own content in the Status Bar.
 
 The following example demonstrates creating a custom Status Bar panel by configuring a custom template in `statusPanelParams`. The template displays the total revenue based on the panel context.
+=======
+## Value Formatting
+
+Status Bar panels support value formatting through `valueFormatter`. You can use it to format numbers, currency, and percentage values.
+
+For example:
+
+- `1000` → `1K`
+- `1500000` → `1.5M`
+- `$1,500.00`
+- `85.25%`
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/grid-sdk/typescript/grid/status-bar-cs4/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/typescript/grid/status-bar-cs4/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/status-bar-cs4" %}
+
+## Custom Panel
+
+Create a custom Status Bar panel when you need to display application-specific information. Register the custom panel in `statusBarSettings.items` and render your own content in the template.
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

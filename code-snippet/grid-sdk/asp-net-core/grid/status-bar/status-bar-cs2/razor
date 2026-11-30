@@ -6,7 +6,11 @@
     col.Field("PurchasePrice").HeaderText("Purchase Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
     col.Field("SellingPrice").HeaderText("Selling Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
     col.Field("AvailableStock").HeaderText("Available Stock").Width("150").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+<<<<<<< HEAD
 }).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().AllowPaging().AllowSelection(true).SelectionSettings(select => select.Mode(Syncfusion.EJ2.Grids.SelectionMode.Cell).Type(Syncfusion.EJ2.Grids.SelectionType.Multiple).CellSelectionMode(Syncfusion.EJ2.Grids.CellSelectionMode.Box)).Created("created").Render()
+=======
+}).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().AllowSelection(true).SelectionSettings(select => select.Mode(Syncfusion.EJ2.Grids.SelectionMode.Cell).Type(Syncfusion.EJ2.Grids.SelectionType.Multiple)).Created("created").Render()
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 
 <script>
     function created() {
@@ -16,10 +20,16 @@
             items: [{
                 key: "selectedAgg",
                 type: "SelectedCellAggregates",
+<<<<<<< HEAD
                 position: "Center",
                 statusPanelParams: { aggregateFunctions: ["Avg", "Max", "Max"] }
                 },
                 { key: "totalRows", type: "TotalRowCount", position: "Right" }]
+=======
+                position: "Right",
+                statusPanelParams: { aggregateFunctions: ["Avg", "Sum", "Max"] }
+            }]
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
         };
         grid.dataBind();
     }

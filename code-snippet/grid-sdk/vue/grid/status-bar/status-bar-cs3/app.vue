@@ -4,6 +4,7 @@
       :allowSorting="true" :allowSelection="true" :selectionSettings="selectionSettings"
       :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
       <e-columns>
+<<<<<<< HEAD
         <e-column field="BookingID" headerText="Booking ID" width="120" textAlign="Left" :isPrimaryKey="true"></e-column>
         <e-column field="CustomerName" headerText="Customer Name" width="160"></e-column>
         <e-column field="PropertyArea" headerText="Property Area" width="140"></e-column>
@@ -11,6 +12,14 @@
         <e-column field="Location" headerText="Location" width="140"></e-column>
         <e-column field="PaymentAmount" headerText="Payment Amount" width="140" format="C2" textAlign="Right"></e-column>
         <e-column field="PaymentStatus" headerText="Payment Status" width="140"></e-column>
+=======
+        <e-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" :isPrimaryKey="true"></e-column>
+        <e-column field="ProductName" headerText="Product Name" width="160"></e-column>
+        <e-column field="Category" headerText="Category" width="140"></e-column>
+        <e-column field="PurchasePrice" headerText="Purchase Price" width="140" format="C2" textAlign="Right"></e-column>
+        <e-column field="SellingPrice" headerText="Selling Price" width="140" format="C2" textAlign="Right"></e-column>
+        <e-column field="AvailableStock" headerText="Available Stock" width="150" textAlign="Right"></e-column>
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
       </e-columns>
     </ejs-grid>
   </div>
@@ -25,7 +34,11 @@ import {
   Sort,
   StatusBar
 } from "@syncfusion/ej2-vue-grids";
+<<<<<<< HEAD
 import { data as bookingData } from "./datasource.js";
+=======
+import { data as products } from "./datasource.js";
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
 
 export default {
   name: "App",
@@ -35,9 +48,15 @@ export default {
     "e-column": ColumnDirective
   },
   data() {
+<<<<<<< HEAD
     const statusBarValueFormatter = (params) => params.value.toLocaleString() + ' K';
     return {
       data: bookingData,
+=======
+    const statusBarValueFormatter = (params) => params.value.toLocaleString();
+    return {
+      data: products,
+>>>>>>> 56756e7372224a284a5da862af482eaab2dc8e4c
       filterSettings: { type: "Excel" },
       selectionSettings: { mode: "Row", type: "Multiple" },
       statusBarSettings: {
