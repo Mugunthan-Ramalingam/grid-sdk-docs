@@ -174,17 +174,3 @@ The adapter registers tools during PivotView initialization. If `webMcpSettings.
 ## Explore the demo
 
 Explore the Syncfusion® TypeScript Pivot Table with WebMCP integration through this [demo](https://demos.syncfusion.com/grid-sdk/pivot-table/webmcp/index.html).
-
-## See also
-
-- [Getting Started with TypeScript Pivot Table](./getting-started-vite)
-- [Filtering](./filtering)
-- [Sorting](./sorting)
-- [Excel export](./excel-export)
-
-## Sources
-
-- [PivotView WebMCP adapter source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/actions/webmcp-adapter.ts)
-- [PivotView core source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/base/pivotview.ts)
-- [TypeScript Pivot Table Getting Started](./getting-started-vite)
-- [Chrome documentation for this API](https://developer.chrome.com/docs/ai/webmcp)

@@ -182,18 +182,3 @@ The adapter registers tools during PivotView initialization. The element id is t
 ## Explore the demo
 
 Explore the Syncfusion® Vue 3 Pivot Table with WebMCP integration through this [demo](https://demos.syncfusion.com/grid-sdk/pivot-table/webmcp/index.html).
-
-## See also
-
-- [Vue 3 Getting Started](./vue-3-getting-started)
-- [Filtering](./filtering)
-- [Sorting](./sorting)
-- [Excel export](./excel-export)
-
-## Sources
-
-- [PivotView WebMCP adapter source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/actions/webmcp-adapter.ts)
-- [PivotView core source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/base/pivotview.ts)
-- [Vue PivotView wrapper exports](https://raw.githubusercontent.com/Syncfusion/ej2-vue-ui-components/master/components/pivotview/src/index.ts)
-- [Vue 3 Pivot Table Getting Started](./vue-3-getting-started)
-- [Chrome documentation for this API](https://developer.chrome.com/docs/ai/webmcp)

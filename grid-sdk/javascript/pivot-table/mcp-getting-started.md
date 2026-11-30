@@ -176,17 +176,3 @@ When enabled, the adapter registers tools during PivotView initialization. The d
 ## Explore the demo
 
 Explore the Syncfusion® JavaScript Pivot Table with WebMCP integration through this [demo](https://demos.syncfusion.com/grid-sdk/pivot-table/webmcp/index.html).
-
-## See also
-
-- [Getting Started](./getting-started)
-- [Filtering](./filtering)
-- [Sorting](./sorting)
-- [Excel export](./excel-export)
-
-## Sources
-
-- [PivotView WebMCP adapter source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/actions/webmcp-adapter.ts)
-- [PivotView core source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/base/pivotview.ts)
-- [JavaScript Pivot Table Getting Started](./getting-started)
-- [Chrome documentation for this API](https://developer.chrome.com/docs/ai/webmcp)

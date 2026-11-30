@@ -178,19 +178,3 @@ In the core implementation, `beforeWebMcpToolExecute` runs before a tool handler
 ## Explore the demo
 
 Explore the Syncfusion® ASP.NET MVC Pivot Table with WebMCP integration through this [demo](https://demos.syncfusion.com/grid-sdk/pivot-table/webmcp/index.html).
-
-## See also
-
-- [Getting Started](./getting-started)
-- [Filtering](./filtering)
-- [Sorting](./sorting)
-- [Excel export](./excel-export)
-
-## Sources
-
-- [PivotView WebMCP adapter source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/actions/webmcp-adapter.ts)
-- [PivotView core source](https://raw.githubusercontent.com/Syncfusion/ej2-javascript-ui-controls/03de1a97556505c42f353cbd34a25673bd197c4b/controls/pivotview/src/pivotview/base/pivotview.ts)
-- [ASP.NET MVC PivotView API reference](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.PivotView.PivotView.html)
-- [ASP.NET MVC PivotView WebMCP settings API reference](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.PivotView.PivotViewWebMcpSettings.html)
-- [ASP.NET MVC PivotView Getting Started](./getting-started)
-- [Chrome documentation for this API](https://developer.chrome.com/docs/ai/webmcp)
