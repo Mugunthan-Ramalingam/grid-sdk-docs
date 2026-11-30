@@ -731,7 +731,7 @@ This feature supports row selection, including checkbox selection, and applies t
 
 @using Syncfusion.Blazor.Grids
 
-<SfGrid @ref="Grid" DataSource="@OrderData" Height="315">
+<SfGrid DataSource="@OrderData" Height="315">
     <GridSelectionSettings Mode="SelectionMode.Row" IsRowSelectable="@IsSelectable"></GridSelectionSettings>
     <GridColumns>
         <GridColumn Type="ColumnType.CheckBox" Width="50"></GridColumn>
@@ -743,7 +743,6 @@ This feature supports row selection, including checkbox selection, and applies t
 </SfGrid>
 
 @code {
-    private SfGrid<OrderDetails> Grid;
     public List<OrderDetails> OrderData { get; set; }
     private bool IsSelectable(object data)
     {
