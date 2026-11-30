@@ -200,13 +200,11 @@ To activate this feature, configure the [Toolbar](https://help.syncfusion.com/cr
 
 ## Configure composite primary keys in Blazor DataGrid
 
-The Blazor DataGrid supports **composite primary keys**, allowing you to uniquely identify a record using multiple columns when a single column does not contain unique values. To configure a composite primary key, set the [IsPrimaryKey](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html#Syncfusion_Blazor_Grids_GridColumn_IsPrimaryKey) property to `true` for each column that participates in the key. The combination of these column values is used to uniquely identify each record.
+The Blazor DataGrid supports **composite primary keys**, which use a combination of two or more columns to uniquely identify a record. This feature is useful when a single column does not contain unique values and a record can only be identified by combining values from multiple columns.
 
-When a composite primary key is defined, the DataGrid uses the combined key values to accurately perform **CRUD (Create, Read, Update, and Delete)** operations. This ensures that the correct record is identified and processed across all editing modes and data operations.
+To configure a composite primary key, set [IsPrimaryKey](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html#Syncfusion_Blazor_Grids_GridColumn_IsPrimaryKey) to `true` for each column that participates in the key. The Grid combines the values from all primary key columns and uses the resulting key whenever a unique record identifier is required.
 
-The complete key information is also available throughout Grid events, `DataManager` operations, data adaptors, and editing workflows. During update and delete operations, the values of all primary key columns are included so that the correct record can be located and updated reliably.
-
-The **Order ID** and **Product ID** columns are configured as primary key columns by setting `IsPrimaryKey="true"`. Their combined values uniquely identify each order record, enabling reliable CRUD operations.
+Composite primary keys help ensure accurate record identification across editing, selection, drag-and-drop, and other data operations. For example, **OrderID** and **ProductID** can be combined to uniquely identify an order record when neither column is unique on its own.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
