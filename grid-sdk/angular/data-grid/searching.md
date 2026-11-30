@@ -168,7 +168,7 @@ Search Modes lets you choose how the Data Grid applies search results. Use this 
 | `searchSettings.mode` | `Default`, `Immediate` | Controls whether search waits for <kbd>Enter</kbd> or runs automatically while typing. |
 | `searchSettings.immediateModeDelay` | Number in milliseconds | Sets the delay before search is triggered in `Immediate` mode. |
 
-The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Grid updates `searchSettings.mode` to `Immediate` and sets `immediateModeDelay` to `1500`. When **Default** is selected, the Data Grid updates `searchSettings.mode` to `Default`.
+The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Data Grid updates `searchSettings.mode` to `Immediate` and sets `immediateModeDelay` to `1500`. When **Default** is selected, the Data Grid updates `searchSettings.mode` to `Default`.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
