@@ -319,13 +319,11 @@ The `GridCustomKeyboardShortcuts` object contains one dictionary for each catego
     AllowReordering="true"
     AllowSelection="true"
     AllowFiltering="true"
-    @ref="Grid"
     Toolbar="@(new List<string>() { "Add", "Edit", "Delete", "Update", "Cancel" })"
     KeyboardShortcuts="@Shortcuts"
     Height="400">
-    <GridEditSettings AllowEditing="true" AllowAdding="true" AllowDeleting="true"></GridEditSettings>
+    <GridEditSettings AllowEditing="true" AllowAdding="true" AllowDeleting="true" Mode="EditMode.Batch"></GridEditSettings>
     <GridFilterSettings Type="FilterType.Menu"></GridFilterSettings>
-    <GridSelectionSettings CheckboxOnly="true"></GridSelectionSettings>
     <GridColumns>
         <GridColumn Type="ColumnType.CheckBox" Width="50"></GridColumn>
         <GridColumn Field="@nameof(OrderData.OrderID)" HeaderText="Order ID" IsPrimaryKey="true" Width="120" />
@@ -337,7 +335,6 @@ The `GridCustomKeyboardShortcuts` object contains one dictionary for each catego
 </SfGrid>
 
 @code {
-    private SfGrid<OrderData> Grid { get; set; } = default!;
 
     public List<OrderData> GridData { get; set; }
 
@@ -374,7 +371,6 @@ The `GridCustomKeyboardShortcuts` object contains one dictionary for each catego
             { GridKeyboardAction.StartEdit, "Alt+E" },
             { GridKeyboardAction.AddRecord, "Alt+A" },
             { GridKeyboardAction.DeleteRecord, "Alt+D" },
-            { GridKeyboardAction.SelectAll, "Alt+S" }
         },
         GroupRow = new Dictionary<GridKeyboardAction, string>
         {
