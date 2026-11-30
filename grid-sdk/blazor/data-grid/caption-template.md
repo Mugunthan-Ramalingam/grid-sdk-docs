@@ -107,13 +107,14 @@ public class OrderData
 
 ## Display parent and child groups in captions
 
-For grids grouped by multiple columns, `ParentGroups` identifies the groups above the current group in the hierarchy. `ChildGroups` lists nested groups, while `ChildRecords` contains the records loaded for the current group. The [CaptionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridGroupSettings.html#Syncfusion_Blazor_Grids_GridGroupSettings_CaptionTemplate) can combine the hierarchy and group counts in each caption.
+The Blazor DataGrid provides group hierarchy information in the [CaptionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridGroupSettings.html#Syncfusion_Blazor_Grids_GridGroupSettings_CaptionTemplate), making it possible to display parent groups, child groups, and record counts within group captions. This is useful for providing additional context when data is grouped by multiple columns.
 
-The example groups employees by region and department. Each caption shows the parent group path, current group name, child group count, and loaded record count.
+For grids grouped by multiple columns, `ParentGroups` contains the groups above the current group in the hierarchy. `ChildGroups` contains nested groups, and `ChildRecords` contains the records loaded for the current group. These properties can be used in the `CaptionTemplate` to display hierarchical information and group statistics.
+
+The following example groups employees by **Region** and **Department**. Each group caption displays the parent group path, current group name, child group count, and loaded record count.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
-
 
 @using Syncfusion.Blazor.Grids
 @using System.Collections.Generic
