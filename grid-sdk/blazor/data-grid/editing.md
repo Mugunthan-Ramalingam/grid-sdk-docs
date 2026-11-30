@@ -1880,6 +1880,3 @@ This approach ensures that all CRUD actions performed in the Blazor Grid are syn
 
 > A working sample is available in the following [Github](https://github.com/SyncfusionExamples/blazor-server-datagrid-efcore-crud/) repository.
 
-## See also
-
-* [Edit one column update the value in another column](https://www.syncfusion.com/forums/151238/edit-one-column-update-the-value-in-another-column)
