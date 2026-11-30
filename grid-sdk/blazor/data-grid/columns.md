@@ -41,7 +41,7 @@ The Blazor DataGrid supports the following column types:
 
 > **Note**
 >
-> The Syncfusion Blazor DataGrid supports [NodaTime](https://nodatime.org/) data types and enables seamless data operations such as formatting, sorting, filtering, editing, and CRUD operations.
+> The Syncfusion Blazor DataGrid supports [NodaTime](https://nodatime.org/) data types and provides seamless integration with Grid features such as formatting, sorting, filtering, editing, and CRUD operations.
 >
 > The following NodaTime types are supported:
 >
@@ -50,8 +50,6 @@ The Blazor DataGrid supports the following column types:
 > * `LocalTime`
 > * `LocalDateTime`
 > * `OffsetDateTime`
->
-> **Important:** NodaTime support is currently available only for local data binding. Remote data binding and operations with remote data sources are not supported.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
