@@ -187,6 +187,98 @@ public class OrderData
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/hNBTZBNcrfDcFCUo?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" %}
 
+## Filter dialog checkbox list on-demand loading
+
+Large datasets can contain many distinct values in the checkbox list. Loading every value at once may increase the time required to open and scroll within the filter dialog.
+
+Enable on-demand loading by setting `EnableFilterDialogInfiniteScrolling` to **true**. The checkbox list then loads a defined number of values at a time as the user scrolls. Set `FilterDialogItemsCount` to control the number of values loaded in each chunk.
+
+The following properties configure on-demand loading:
+
+| Property | Type | Default | Description |
+|---|---|---:|---|
+| `EnableFilterDialogInfiniteScrolling` | `bool` | `false` | Loads checkbox values in chunks when set to **true** for `FilterType.Excel` or `FilterType.CheckBox`. The existing filter dialog behavior remains unchanged when set to **false**. |
+| `FilterDialogItemsCount` | `int` | `30` | Specifies the number of checkbox values loaded in each chunk. |
+
+The following example enables on-demand loading and configures each chunk to contain 30 checkbox values:
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor.Grids
+
+<SfGrid @ref="Grid" TValue="OrderData" AllowFiltering="true" AllowSorting="true" AllowPaging="true" DataSource="@GridData">
+    <GridPageSettings PageSize="6"></GridPageSettings>
+    <GridFilterSettings Type="FilterType.Excel" EnableFilterDialogInfiniteScrolling="true" FilterDialogItemsCount="30"></GridFilterSettings>
+    <GridColumns>
+        <GridColumn Field=@nameof(OrderData.OrderID) HeaderText="Order ID" IsPrimaryKey="true" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+        <GridColumn Field=@nameof(OrderData.CustomerID) HeaderText="Customer Name" Width="120"></GridColumn>
+        <GridColumn Field=@nameof(OrderData.Freight) HeaderText="Freight" Format="C2" TextAlign="TextAlign.Right" Width="90"></GridColumn>
+        <GridColumn Field=@nameof(OrderData.OrderDate) HeaderText="Order Date" Format="d" TextAlign="TextAlign.Right" Width="120"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+
+    public List<OrderData> GridData { get; set; }
+    SfGrid<OrderData>? Grid { get; set; }
+
+    protected override void OnInitialized()
+    {
+        GridData = OrderData.GetAllRecords();
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="OrderData.cs" %}
+
+public class OrderData
+{
+    public static List<OrderData> Orders = new List<OrderData>();
+
+    public OrderData() { }
+
+    public OrderData(int? orderID, string customerID, DateTime? orderDate, double? freight)
+    {
+        OrderID = orderID;
+        CustomerID = customerID;
+        OrderDate = orderDate;
+        Freight = freight;
+    }
+
+    public static List<OrderData> GetAllRecords()
+    {
+        if (Orders.Count == 0)
+        {
+            int orderID = 10248;
+
+            for (int i = 1; i < 3; i++)
+            {
+                Orders.Add(new OrderData(orderID + 1, "VINET", new DateTime(1996, 07, 04), 32.38));
+                Orders.Add(new OrderData(orderID + 2, "TOMSP", new DateTime(1996, 07, 05), 11.61));
+                Orders.Add(new OrderData(orderID + 3, "HANAR", new DateTime(1996, 07, 06), 65.83));
+                Orders.Add(new OrderData(orderID + 4, "VICTE", new DateTime(1996, 07, 07), 45.78));
+                Orders.Add(new OrderData(orderID + 5, "SUPRD", new DateTime(1996, 07, 08), 98.6));
+                Orders.Add(new OrderData(orderID + 6, "HANAR", new DateTime(1996, 07, 09), 103.45));
+                Orders.Add(new OrderData(orderID + 7, "CHOPS", new DateTime(1996, 07, 10), 103.45));
+                Orders.Add(new OrderData(orderID + 8, "RICSU", new DateTime(1996, 07, 11), 112.48));
+                Orders.Add(new OrderData(orderID + 9, "WELLI", new DateTime(1996, 07, 12), 33.45));
+                orderID += 9;
+            }
+        }
+        return Orders;
+    }
+
+    public int? OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public DateTime? OrderDate { get; set; }
+    public double? Freight { get; set; }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Customize the Number of Filter Options
 
 By default, the filter dialog displays up to **1000** distinct values in the checkbox list for each column. This limit ensures the filter dialog loads promptly and performs efficiently, particularly with large datasets. The limit can be modified based on specific requirements.
