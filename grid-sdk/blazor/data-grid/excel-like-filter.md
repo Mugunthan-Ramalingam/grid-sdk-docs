@@ -191,14 +191,14 @@ public class OrderData
 
 Large datasets can contain many distinct values in the checkbox list. Loading every value at once may increase the time required to open and scroll within the filter dialog.
 
-Enable on-demand loading by setting `EnableFilterDialogInfiniteScrolling` to **true**. The checkbox list then loads a defined number of values at a time as the user scrolls. Set `FilterDialogItemsCount` to control the number of values loaded in each chunk.
+Enable on-demand loading by setting `EnableInfiniteScrolling` to **true**. The checkbox list then loads a defined number of values at a time as the user scrolls. Set `ItemsCount` to control the number of values loaded in each chunk.
 
 The following properties configure on-demand loading:
 
 | Property | Type | Default | Description |
 |---|---|---:|---|
-| `EnableFilterDialogInfiniteScrolling` | `bool` | `false` | Loads checkbox values in chunks when set to **true** for `FilterType.Excel` or `FilterType.CheckBox`. The existing filter dialog behavior remains unchanged when set to **false**. |
-| `FilterDialogItemsCount` | `int` | `50` | Specifies the number of checkbox values loaded in each chunk. |
+| `EnableInfiniteScrolling` | `bool` | `false` | Loads checkbox values in chunks when set to **true** for `FilterType.Excel` or `FilterType.CheckBox`. The existing filter dialog behavior remains unchanged when set to **false**. |
+| `ItemsCount` | `int` | `50` | Specifies the number of checkbox values loaded in each chunk. |
 
 The following example enables on-demand loading and configures each chunk to contain 30 checkbox values:
 
@@ -209,7 +209,7 @@ The following example enables on-demand loading and configures each chunk to con
 
 <SfGrid @ref="Grid" TValue="OrderData" AllowFiltering="true" AllowSorting="true" AllowPaging="true" DataSource="@GridData">
     <GridPageSettings PageSize="6"></GridPageSettings>
-    <GridFilterSettings Type="FilterType.Excel" EnableFilterDialogInfiniteScrolling="true" FilterDialogItemsCount="30"></GridFilterSettings>
+    <GridFilterSettings Type="FilterType.Excel" EnableInfiniteScrolling=true ItemsCount="30"></GridFilterSettings>
     <GridColumns>
         <GridColumn Field=@nameof(OrderData.OrderID) HeaderText="Order ID" IsPrimaryKey="true" TextAlign="TextAlign.Right" Width="90"></GridColumn>
         <GridColumn Field=@nameof(OrderData.CustomerID) HeaderText="Customer Name" Width="120"></GridColumn>
