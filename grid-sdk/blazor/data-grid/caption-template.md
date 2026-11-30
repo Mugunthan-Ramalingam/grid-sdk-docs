@@ -16,13 +16,14 @@ Use the [CaptionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazo
 - **HeaderText**: grouped column header text
 - **Key**: grouped value
 - **Count**: number of records in the group
-- **Level**: position of the group in the hierarchy
-- **GroupGuid**: unique identifier for the group
-- **ForeignKey** and **ForeignKeyValue**: foreign-key details for the grouped column
-- **GroupAggregates**: aggregate values for the group
-- **ParentGroups**: parent groups above the current group
-- **ChildGroups**: groups nested under the current group
-- **ChildRecords**: records in the current group
+- **Level**: Specifies the position of the current group in the group hierarchy.
+- **GroupGuid**: Represents the unique identifier of the current group.
+- **ForeignKey**: Specifies the foreign key field associated with the grouped column.
+- **ForeignKeyValue**: Specifies the foreign key value of the current group.
+- **GroupAggregates**: Contains the aggregate values calculated for the current group.
+- **ParentGroups**: Contains the parent groups above the current group in the hierarchy.
+- **ChildGroups**: Contains the groups nested under the current group.
+- **ChildRecords**: Contains the records loaded for the current group.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
