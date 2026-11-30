@@ -198,7 +198,7 @@ The following properties configure on-demand loading:
 | Property | Type | Default | Description |
 |---|---|---:|---|
 | `EnableFilterDialogInfiniteScrolling` | `bool` | `false` | Loads checkbox values in chunks when set to **true** for `FilterType.Excel` or `FilterType.CheckBox`. The existing filter dialog behavior remains unchanged when set to **false**. |
-| `FilterDialogItemsCount` | `int` | `30` | Specifies the number of checkbox values loaded in each chunk. |
+| `FilterDialogItemsCount` | `int` | `50` | Specifies the number of checkbox values loaded in each chunk. |
 
 The following example enables on-demand loading and configures each chunk to contain 30 checkbox values:
 
