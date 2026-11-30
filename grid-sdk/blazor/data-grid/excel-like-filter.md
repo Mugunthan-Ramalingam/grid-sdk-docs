@@ -189,18 +189,18 @@ public class OrderData
 
 ## Filter dialog checkbox list on-demand loading
 
-Large datasets can contain many distinct values in the checkbox list. Loading every value at once may increase the time required to open and scroll within the filter dialog.
+The Blazor DataGrid supports on-demand loading for checkbox filter values. This feature is useful when filtering columns that contain a large number of distinct values, as loading all values at once can increase the time required to open and interact with the filter dialog.
 
-Enable on-demand loading by setting `EnableInfiniteScrolling` to **true**. The checkbox list then loads a defined number of values at a time as the user scrolls. Set `ItemsCount` to control the number of values loaded in each chunk.
+Enable on-demand loading by setting `EnableInfiniteScrolling` to `true`. The filter dialog then loads checkbox values incrementally as the user scrolls through the list. Use `ItemsCount` to specify the number of values loaded in each request.
 
-The following properties configure on-demand loading:
+The following properties are available for configuring on-demand loading:
 
-| Property | Type | Default | Description |
-|---|---|---:|---|
-| `EnableInfiniteScrolling` | `bool` | `false` | Loads checkbox values in chunks when set to **true** for `FilterType.Excel` or `FilterType.CheckBox`. The existing filter dialog behavior remains unchanged when set to **false**. |
-| `ItemsCount` | `int` | `50` | Specifies the number of checkbox values loaded in each chunk. |
+| Property | Type | Default Value | Description |
+|----------|------|---------------|-------------|
+| `EnableInfiniteScrolling` | `bool` | `false` | Loads checkbox filter values incrementally as the user scrolls when using `FilterType.Excel` or `FilterType.CheckBox`. |
+| `ItemsCount` | `int` | `50` | Specifies the number of checkbox filter values loaded in each request. |
 
-The following example enables on-demand loading and configures each chunk to contain 30 checkbox values:
+The following example enables on-demand loading and configures the filter dialog to load 30 checkbox values at a time.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
