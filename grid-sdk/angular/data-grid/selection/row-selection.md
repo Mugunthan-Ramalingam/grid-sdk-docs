@@ -461,7 +461,7 @@ The following example demonstrates clearing row selection by calling the `clearR
 
 The Grid provides support for preventing specific rows from being deselected based on custom criteria. This feature helps maintain the selection state of important records and prevents users from accidentally removing them from the current selection.
 
-To define Prevent Row Deselection rows, use the `isRowNonDeselectable` callback property. The callback receives the row data and returns a boolean value indicating whether the row should be prevented from being deselected.
+To define non-deselectable rows, use the `isRowNonDeselectable` callback property. The callback receives the row data and returns a boolean value indicating whether the row should be prevented from being deselected.
 
 Return `true` to prevent the row from being deselected.
 Return `false` to allow normal deselection behavior.
