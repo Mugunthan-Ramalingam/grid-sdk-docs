@@ -4,7 +4,6 @@ title: Aggregation in ASP.NET Core Pivot Table | Syncfusion
 description: Learn how the ASP.NET Core Pivot Table performs value-axis aggregations like Sum, Avg, Min, Max, Count, and DifferenceFrom on relational data.
 platform: grid-sdk
 control: Aggregation
-publishingplatform: ##Platform_Name##
 documentation: ug
 ---
 
@@ -15,7 +14,7 @@ documentation: ug
 
 End users can perform calculations on groups of values (specifically for value fields placed in the value axis) by using different aggregation types. By default, values are combined by summing them. Additional aggregation types are described below.
 
-> Numeric fields support all aggregation types listed below, except **CalculatedField**. Fields of type string, date, datetime, boolean, and similar types support only [**Count**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) and **DistinctCount** aggregation.
+> Numeric fields support all aggregation types listed below, except **CalculatedField**. Date and datetime fields support **Min**, **Max**, **Count**, and **DistinctCount** aggregation. Fields of type string, boolean, and similar types support only [**Count**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) and **DistinctCount** aggregation.
 
 | Operator | Description |
 |------|-------------|
@@ -23,8 +22,8 @@ End users can perform calculations on groups of values (specifically for value f
 | Product| Displays the product of the selected field values.|
 | Count| Displays the number of records for the selected field.|
 | DistinctCount| Displays the number of unique records for the selected field.|
-| Min| Displays the minimum value for the selected field.|
-| Max| Displays the maximum value for the selected field.|
+| Min| Displays the minimum value for the selected field. For date or datetime fields, displays the earliest date or datetime value.|
+| Max| Displays the maximum value for the selected field. For date or datetime fields, displays the latest date or datetime value.|
 | Avg| Displays the average (mean) of the selected field values.|
 | Median| Displays the median value for the selected field.|
 | Index| Displays the index value for the selected field data.|
@@ -32,10 +31,10 @@ End users can perform calculations on groups of values (specifically for value f
 | SampleStDev| Displays the sample standard deviation for the selected field.|
 | PopulationVar| Displays the variance of the population for the selected field.|
 | SampleVar| Displays the sample variance for the selected field.|
-| RunningTotals| Displays the running total for the selected field values.|
+| RunningTotals| Displays the running total for the selected field values. Set `runningTotalDirection` on the value field to control whether it accumulates across columns in each row (`'Row'`) or down rows in each column (`'Column'`).|
 | PercentageOfRunningTotals| Cumulative percentage of running totals (client-side engine only).|
-| DifferenceFrom| Displays the pivot table values with difference from the value of the base item in the base field.|
-| PercentageOfDifferenceFrom| Displays the pivot table values with percentage difference from the value of the base item in the base field.|
+| DifferenceFrom| Displays the difference relative to a specific base item or adjacent member (`'(previous)'` / `'(next)'`) in the base field. Configured using `baseField`, `baseItem`, and optionally `allowCrossGroupCalculation`.|
+| PercentageOfDifferenceFrom| Displays the percentage difference relative to a specific base item or adjacent member (`'(previous)'` / `'(next)'`) in the base field. Configured using `baseField`, `baseItem`, and optionally `allowCrossGroupCalculation`.|
 | PercentageOfGrandTotal| Displays the pivot table values with percentage of grand total of all values.|
 | PercentageOfColumnTotal| Displays the pivot table values in each column with percentage of total values for the column.|
 | PercentageOfRowTotal| Displays the pivot table values in each row with percentage of total values for the row.|
@@ -48,11 +47,13 @@ End users can perform calculations on groups of values (specifically for value f
 
 For each value field, the aggregation type can be set using the property [`type`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_Type) in [`value`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.ValuesDataSourceSettings.html). Meanwhile, aggregation types like [**DifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) and [**PercentageOfDifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) can check for specific field of specific item using [`baseField`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseField) and [`baseItem`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseItem) properties. Likewise, **PercentageOfParentTotal** type can for specific field using [`baseField`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseField) property. For instance, the aggregation type [**DifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) would intake the specified field and its corresponding member as input and its value is compared across other members in the same field and also across different fields to formulate an appropriate output value.  
 
-* [`type`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_Type): It allows to set the aggregate type of the field.
-* [`baseField`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseField): It allows to set the specific field to aggregate the values.
-* [`baseItem`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseItem): It allows to set the specific member to aggregate the values.
-
-{% if page.publishingplatform == "aspnet-core" %}
+| Property | Applicable Types | Description |
+|---|---|---|
+| [`type`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_Type) | All | Specifies the aggregation function to apply. |
+| [`baseField`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseField) | [**DifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html), [**PercentageOfDifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html), **PercentageOfParentTotal** | Specifies the reference field to aggregate against. |
+| [`baseItem`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewRow.html#Syncfusion_EJ2_PivotView_PivotViewRow_BaseItem) | [**DifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html), [**PercentageOfDifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) | Specifies the reference member name, or dynamic adjacent tokens (`'(previous)'` / `'(next)'`). |
+| `allowCrossGroupCalculation` | [**DifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html), [**PercentageOfDifferenceFrom**](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.SummaryTypes.html) | When using adjacent tokens, determines whether difference calculation continues across parent group boundaries (`true`) or resets within each group (`false`). |
+| `runningTotalDirection` | **RunningTotals**, **PercentageOfRunningTotals** | Sets the direction used to calculate running totals. |
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -62,18 +63,6 @@ For each value field, the aggregation type can be set using the property [`type`
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation/aggregation.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="Aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation/aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 
 
@@ -97,8 +86,6 @@ By default, the dropdown menu for value fields includes all available aggregatio
 
 The following code demonstrates how to configure the pivot table component to display only the **DistinctCount**, **Average**, and **Product** aggregation types in the dropdown menu.
 
-{% if page.publishingplatform == "aspnet-core" %}
-
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregationTypes/tagHelper %}
@@ -107,18 +94,6 @@ The following code demonstrates how to configure the pivot table component to di
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregationTypes/aggregation.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregationTypes/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="Aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregationTypes/aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 
 
@@ -130,8 +105,6 @@ By default, each field in the value axis is displayed with its name and aggregat
 
 This customization enhances the clarity of the pivot table’s interface by simplifying the button text, making it more concise and user-friendly.
 
-{% if page.publishingplatform == "aspnet-core" %}
-
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-button/tagHelper %}
@@ -140,18 +113,6 @@ This customization enhances the clarity of the pivot table’s interface by simp
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-button/aggregation.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-button/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="Aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-button/aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 
 
@@ -166,8 +127,6 @@ By default, the dropdown icon to change the aggregation type is visible in the g
 
 > The aggregation type icon can only be hidden in the Grouping Bar, not in the Field List.
 
-{% if page.publishingplatform == "aspnet-core" %}
-
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/tagHelper %}
@@ -177,21 +136,44 @@ By default, the dropdown icon to change the aggregation type is visible in the g
 {% endhighlight %}
 {% endtabs %}
 
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="Aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
-
 
 
 ![Aggregation type icon hidden in Grouping Bar](images/value-type-icon-gb.png)
+
+## Multiple Instances of the Same Field in Values
+
+> This feature is applicable only for relational data sources.
+
+The Pivot Table component supports adding the same field to the `e-values` collection of `e-datasourcesettings` more than once, with each instance configured independently using a distinct aggregation type and a distinct caption. For example, you can add the **Amount** field twice: one instance aggregated as **Sum of Amount** and another aggregated as **Average of Amount**.
+
+Each instance is treated as a separate configuration and maintains its own:
+
+* Aggregation type (`type`)
+* Display caption (`caption`)
+* Number format (resolved independently in the number formatting dialog)
+* Base field (`baseField`)
+* Base item (`baseItem`)
+
+At runtime, every instance is rendered as its own entry in the user interface:
+
+* As a separate button in the Grouping Bar.
+* As a separate value column in the Pivot Table.
+* As a separate series in the Pivot Chart.
+
+Changing an aggregation type from the context menu in the Grouping Bar only affects the selected instance; other instances of the same field remain unchanged. In the number formatting dialog, each instance is listed and formatted separately. Value sorting, filtering, and conditional formatting always resolve to the selected instance, ensuring that operations on one instance do not impact the others.
+
+Instances can be reordered or removed individually using the Grouping Bar buttons without affecting the other instances of the same field.
+
+The following example demonstrates configuring two instances of the **Amount** field in the `e-values` collection, alongside the **Sold** field.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/multiple-instances/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="Aggregation.cs" %}
+{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/multiple-instances/aggregation.cs %}
+{% endhighlight %}
+{% endtabs %}
 
 ## Event
 
@@ -209,8 +191,6 @@ The [`aggregateCellInfo`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusi
 * `aggregateType` - It holds aggregate type of the cell.
 * `skipFormatting` - boolean property, it allows to skip formatting if applied.
 
-{% if page.publishingplatform == "aspnet-core" %}
-
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/tagHelper %}
@@ -219,18 +199,6 @@ The [`aggregateCellInfo`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusi
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/aggregation.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="Aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/aggregation/aggregation-icon/aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 ### ActionBegin
 
@@ -248,8 +216,6 @@ The event [`actionBegin`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusi
 
 In the following example, an action taken during aggregation type selection via the dropdown icon can be prevented by setting the **args.cancel** option to **true** in the [`actionBegin`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotView.html#Syncfusion_EJ2_PivotView_PivotView_ActionBegin) event.
 
-{% if page.publishingplatform == "aspnet-core" %}
-
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionBegin-aggregation/tagHelper %}
@@ -258,18 +224,6 @@ In the following example, an action taken during aggregation type selection via 
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionBegin-aggregation/actionBegin-aggregation.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionBegin-aggregation/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="ActionBegin-aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionBegin-aggregation/actionBegin-aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
 
 ### ActionComplete
 
@@ -282,8 +236,6 @@ The [`actionComplete`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.
 
 > Note: This event is triggered only when field-based UI actions are performed, such as filtering, sorting, removing a field from the grouping bar, editing, or changing the aggregation type.
 
-{% if page.publishingplatform == "aspnet-core" %}
-
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionComplete-aggregation/tagHelper %}
@@ -293,26 +245,12 @@ The [`actionComplete`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.
 {% endhighlight %}
 {% endtabs %}
 
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionComplete-aggregation/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="ActionComplete-aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionComplete-aggregation/actionComplete-aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}
-
 ### ActionFailure
 
 The [`actionFailure`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotView.html#Syncfusion_EJ2_PivotView_PivotView_ActionFailure) event is triggered when a UI action fails to produce the expected result. This event provides detailed information about the failure through the following parameters:
 
 * `actionName`: Specifies the name of the failed action. For example, if the failure occurs during aggregation, the action name will be **Aggregate field**.
 * `errorInfo`: Contains detailed error information related to the failed UI action.
-
-{% if page.publishingplatform == "aspnet-core" %}
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -322,15 +260,3 @@ The [`actionFailure`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.E
 {% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionFailure-aggregation/actionFailure-aggregation.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% elsif page.publishingplatform == "aspnet-mvc" %}
-
-{% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionFailure-aggregation/razor %}
-{% endhighlight %}
-{% highlight c# tabtitle="ActionFailure-aggregation.cs" %}
-{% include code-snippet/grid-sdk/asp-net-core/pivot-table/action-event/actionFailure-aggregation/actionFailure-aggregation.cs %}
-{% endhighlight %}
-{% endtabs %}
-{% endif %}

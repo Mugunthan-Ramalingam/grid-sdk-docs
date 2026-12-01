@@ -294,6 +294,40 @@ This sample demonstrates how to prevent specific rows from being deselected by u
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/asp-net-core/grid/selection/selection-row-cs8" %}
 
 The preview includes an option to open the sample in StackBlitz.
+## Deselect rows programmatically
+
+The Grid provides methods to programmatically deselect rows without requiring user interaction. This is useful when implementing custom selection logic, clearing selections based on business rules, or responding to application events.
+
+
+### Deselect a single row
+
+To deselect a single row, use the `deselectRow` method and pass the row index as an argument.
+
+In the following example, all row checkboxes are selected when the Grid loads. Enter a row index and click the button to deselect that row using the `deselectRow` method:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/selection/row-single-deselection/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="row-selection.cs" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/selection/row-single-deselection/row-selection.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+### Deselect multiple rows
+
+To deselect multiple rows, use the `deselectRows` method and pass an array of row indexes as an argument.
+
+In the following example, all row checkboxes are selected when the Grid loads. Click a button to deselect the rows at the specified indexes using the `deselectRows` method:
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/selection/row-deselection/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="row-deselection.cs" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/selection/row-deselection/selection.cs %}
+{% endhighlight %}
+{% endtabs %}
 
 ## Row selection events 
 

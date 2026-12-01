@@ -1,17 +1,16 @@
 ---
 layout: post
-title: Filtering in ##Platform_Name## Pivot Table | Syncfusion
-description: Learn how the ##Platform_Name## Pivot Table filters data using member, label, and value filters applied through the Field List, Grouping Bar, or code-behind.
-platform: ej2-javascript
+title: Filtering in TypeScript Pivot Table | Syncfusion
+description: Learn how the TypeScript Pivot Table filters data using member, label, and value filters applied through the Field List, Grouping Bar, or code-behind.
+platform: grid-sdk
 control: Filtering
-publishingplatform: ##Platform_Name##
 documentation: ug
 domainurl: ##DomainURL##
 ---
 
 <!-- markdownlint-disable MD012 -->
 
-# Filtering in ##Platform_Name## Pivot Table
+# Filtering in TypeScript Pivot Table
 
 Filtering helps you focus on specific data by showing only the records you need in the Pivot Table. This allows you to analyze relevant information more effectively by including or excluding specific members through the user interface or programmatically.
 
@@ -344,8 +343,8 @@ The following table shows the available operators for value filtering:
 | LessThanOrEqualTo| Shows records where the value is less than or equal to the specified value.|
 | Between| Shows records with values between the specified start and end values.|
 | NotBetween| Shows records with values outside the specified start and end values.|
-| Top | Top N members by highest values (client-side only).|
-| Bottom | Bottom N members by lowest values (client-side only).|
+| Top | Selects members with the highest aggregated values (client-side only). Supports three modes: **Items** (default) selects the specified number of members; **Percent** selects the specified percentage of members; **Sum** selects members in descending value order until their cumulative aggregated value reaches or exceeds the specified amount.|
+| Bottom | Selects members with the lowest aggregated values (client-side only). Supports three modes: **Items** (default) selects the specified number of members; **Percent** selects the specified percentage of members; **Sum** selects members in ascending value order until their cumulative aggregated value reaches or exceeds the specified amount.|
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

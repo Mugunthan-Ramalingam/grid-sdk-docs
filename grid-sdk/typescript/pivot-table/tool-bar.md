@@ -1,15 +1,14 @@
 ---
 layout: post
-title: Tool Bar in ##Platform_Name## Pivot Table | Syncfusion
-description: Learn how the ##Platform_Name## Pivot Table shows a built-in toolbar for new, save, export, and field list via `showToolbar`.
-platform: ej2-javascript
+title: Tool Bar in TypeScript Pivot Table | Syncfusion
+description: Learn how the TypeScript Pivot Table shows a built-in toolbar for new, save, export, and field list via `showToolbar`.
+platform: grid-sdk
 control: Tool bar
-publishingplatform: ##Platform_Name##
 documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Tool Bar in ##Platform_Name## Pivot Table
+# Tool Bar in TypeScript Pivot Table
 
 The toolbar in the Typescript Pivot Table component provides easy access to commonly used features, such as switching between a pivot table and a pivot chart, changing chart types, applying conditional formatting, exporting data, and more. To enable the toolbar, set the [`showToolbar`](https://ej2.syncfusion.com/documentation/api/pivotview/index-default#showtoolbar) property to **true**. Additionally, the [`toolbar`](https://ej2.syncfusion.com/documentation/api/pivotview/index-default#toolbar) property accepts a collection of built-in toolbar options, allowing users to interact with the Pivot Table efficiently at runtime.
 
@@ -27,13 +26,14 @@ The following table lists the built-in toolbar options and their actions:
 | Load | Opens a report from the report list |
 | Grid | Displays the pivot table |
 | Chart | Shows a pivot chart with options to select different chart types and enable or disable multiple axes |
-| Exporting | Exports the pivot table as PDF, Excel, or CSV, or the pivot chart as a PDF or image |
+| Exporting | Exports the pivot table as PDF, Excel, CSV, HTML, or image (PNG, JPEG, SVG), or the pivot chart as a PDF or image |
 | Sub-total | Shows or hides subtotals in the pivot table |
 | Grand Total | Shows or hides grand totals in the pivot table |
 | Conditional Formatting | Opens a pop-up to apply formatting to cells based on conditions |
 | Number Formatting | Opens a pop-up to apply number formatting to cells |
 | Field List | Opens the field list pop-up to configure the [`dataSourceSettings`](https://ej2.syncfusion.com/documentation/api/pivotview/dataSourceSettings) |
 | MDX | Displays the MDX query used to retrieve data from an OLAP data source. **Note**: This option applies only to OLAP data sources. |
+| FullScreen | Expands the Pivot Table to fill the viewport; selecting it again restores the normal layout. `FullScreen` is a toolbar item string. For programmatic control, use `setFullScreen(enable: boolean)`. |
 
 > The order of toolbar options can be changed by simply moving the position of items in the **ToolbarItems** collection. Also if end user wants to remove any toolbar option from getting displayed, it can be simply ignored from adding into the **ToolbarItems** collection.
 
@@ -876,7 +876,7 @@ The [`toolbarRender`](https://ej2.syncfusion.com/documentation/api/pivotview/ind
 
 ### BeforeExport
 
-The Pivot Table component allows users to export data as PDF, Excel, or CSV files using the toolbar options. The [`beforeExport`](https://ej2.syncfusion.com/documentation/api/pivotview/index-default#beforeexport) event lets users customize settings for the exported document before the export process begins. For instance, users can add a header or footer to a PDF document by setting the [`header`](https://ej2.syncfusion.com/documentation/api/grid/pdfExportProperties#header) and [`footer`](https://ej2.syncfusion.com/documentation/api/grid/pdfExportProperties#footer) properties in the [`pdfExportProperties`](https://ej2.syncfusion.com/documentation/api/grid/pdfExportProperties) object within this event. Similarly, for Excel exports, users can define headers using the [`excelExportProperties`](https://ej2.syncfusion.com/documentation/api/grid/excelExportProperties) object.
+The Pivot Table component allows users to export data as PDF, Excel, CSV, HTML, or image files using the toolbar options. The [`beforeExport`](https://ej2.syncfusion.com/documentation/api/pivotview/index-default#beforeexport) event lets users customize settings for the exported document before the export process begins. For instance, users can add a header or footer to a PDF document by setting the [`header`](https://ej2.syncfusion.com/documentation/api/grid/pdfExportProperties#header) and [`footer`](https://ej2.syncfusion.com/documentation/api/grid/pdfExportProperties#footer) properties in the [`pdfExportProperties`](https://ej2.syncfusion.com/documentation/api/grid/pdfExportProperties) object within this event. Similarly, for Excel exports, users can define headers using the [`excelExportProperties`](https://ej2.syncfusion.com/documentation/api/grid/excelExportProperties) object.
 
 Here’s an example of how to use the `beforeExport` event to customize headers and footers for both PDF and Excel exports:
 
@@ -908,7 +908,7 @@ The [`actionBegin`](https://ej2.syncfusion.com/documentation/api/pivotview/index
    | Report change | Report change |
    | Conditional Formatting | Open conditional formatting dialog |
    | Number Formatting | Open number formatting dialog |
-   | Export menu | PDF export, Excel export, CSV export |
+   | Export menu | PDF export, Excel export, CSV export, HTML export, Image export |
    | Show Fieldlist | Open field list |
    | Show Table | Show table view |
    | Chart menu | Show chart view |
@@ -947,7 +947,7 @@ The [`actionComplete`](https://ej2.syncfusion.com/documentation/api/pivotview/in
    | Report change | Report changed |
    | Conditional Formatting | Conditionally formatted |
    | Number Formatting | Number formatted |
-   | Export menu | PDF exported, Excel exported, CSV exported |
+   | Export menu | PDF exported, Excel exported, CSV exported, HTML exported, Image exported |
    | Show Fieldlist | Field list closed |
    | Show Table | Table view shown |
    | Sub-totals menu | Sub-totals hidden, Row sub-totals shown, Column sub-totals shown, Sub-totals shown |
@@ -982,7 +982,7 @@ The [`actionFailure`](https://ej2.syncfusion.com/documentation/api/pivotview/ind
    | Report change | Report change |
    | Conditional Formatting | Open conditional formatting dialog |
    | Number Formatting | Open number formatting dialog |
-   | Export menu | PDF export, Excel export, CSV export |
+   | Export menu | PDF export, Excel export, CSV export, HTML export, Image export |
    | Show Fieldlist | Open field list |
    | Show Table | Show table view |
    | Chart menu | Show chart view |
@@ -1007,3 +1007,5 @@ The [`actionFailure`](https://ej2.syncfusion.com/documentation/api/pivotview/ind
 * [Toolbar Component](https://ej2.syncfusion.com/documentation/toolbar/getting-started)
 * [Excel Exporting](./excel-export)
 * [PDF Exporting](./pdf-export)
+* [HTML Exporting](./html-export)
+* [Image Exporting](./image-export)

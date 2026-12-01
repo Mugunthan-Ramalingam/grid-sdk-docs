@@ -4,7 +4,6 @@ title: Data Binding in ASP.NET Core Pivot Table | Syncfusion
 description: Learn how the ASP.NET Core Pivot Table binds JSON, REST, CSV, and remote data sources via the dataSource property, DataManager, or a Web API controller.
 platform: grid-sdk
 control: Data Binding
-publishingplatform: ##Platform_Name##
 documentation: ug
 ---
 
@@ -149,6 +148,10 @@ You can also connect CSV data from a local *.csv file to the Pivot Table using t
 Remote CSV data binding allows you to load data directly from external sources without storing large datasets locally, which improves application performance and reduces memory usage.
 
 To bind remote CSV data, set the [`url`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewDataSourceSettings.html#Syncfusion_EJ2_PivotView_PivotViewDataSourceSettings_Url) property under [`e-datasourcesettings`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewDataSourceSettingsBuilder.html) to point to your data source endpoint. The [`url`](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.PivotView.PivotViewDataSourceSettings.html#Syncfusion_EJ2_PivotView_PivotViewDataSourceSettings_Url) property accepts both direct downloadable CSV files (*.csv) and web service URLs that return CSV data.
+
+By default, remote CSV data is parsed using a comma (`,`) as the field separator. If your CSV file uses a different separator (such as a semicolon `;`, tab `\t`, or pipe `|`), specify it using the `delimiter` property in `dataSourceSettings`. Quoted fields may also safely contain the configured delimiter.
+
+When CSV fields enclosed in double quotes contain multi-line text or line breaks, set `enableQuotedLineBreaks` to `true` in `dataSourceSettings`. This preserves line breaks within the quoted field value instead of splitting it into a new record. Both properties are applicable when `type` is set to `'CSV'` and data is retrieved remotely via `url`.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

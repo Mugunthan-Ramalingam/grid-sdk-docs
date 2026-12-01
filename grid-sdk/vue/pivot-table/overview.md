@@ -3,7 +3,7 @@ layout: post
 title: Overview of Vue Pivot Table | Syncfusion
 description: Explore the Vue Pivot Table overview and feature matrix for data analysis, data sources, layouts, performance, exporting, accessibility, and AI integration.
 control: Pivot Table
-platform: ej2-vue
+platform: grid-sdk
 documentation: ug
 domainurl: ##DomainURL##
 ---
@@ -71,7 +71,7 @@ The **Availability** column uses the following terms:
 | Member editor | Configurable | Relational and OLAP | [Filtering](./filtering) |
 | Deferred layout update | Configurable | Relational and OLAP | [Defer update](./defer-update) |
 | Compact layout | Built-in | Relational and OLAP | [Row and column](./row-and-column) |
-| Classic (tabular) layout | Configurable | Relational only | [Classic layout](./classic-layout) |
+| Classic (tabular) layout | Configurable | Relational only | [Layout](./layout) |
 | Show or hide subtotals and grand totals | Configurable | Relational and OLAP | [Show or hide totals](./summary-customization) |
 
 ### Performance
@@ -138,7 +138,7 @@ Editing changes the underlying raw records and is available only for relational 
 | Feature | Availability | Applies to | Learn more |
 | --- | --- | --- | --- |
 | Browser state persistence | Configurable | Relational and OLAP | [State persistence](./state-persistence) |
-| Localization | Configurable | Relational and OLAP | [Globalization and localization](./globalization-and-localization) |
+| Localization | Configurable | Relational and OLAP | [Globalization and localization](./globalization-and-localization#localization) |
 | Culture-aware number and date formatting | Configurable | Relational and OLAP | [Globalization and localization](./globalization-and-localization) |
 | Right-to-left rendering | Configurable | Relational and OLAP | [Right-to-left support](./globalization-and-localization#right-to-left-rtl) |
 
