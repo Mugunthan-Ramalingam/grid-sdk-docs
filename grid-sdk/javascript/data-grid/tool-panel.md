@@ -10,21 +10,21 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # Tool Panel in JavaScript Grid
 
-The Tool Panel is a collapsible side bar docked to the left or right edge of the Grid. It brings column management, filtering, record editing and custom content into one workspace so users can configure the Grid without opening separate dialogs or menus.
+The Tool Panel is a collapsible side bar at the left or right edge of the Grid. It brings column management, filtering, record editing and custom content into one workspace without separate dialogs or menus.
 
 Each panel appears as a tab button on the side bar. Clicking a button opens or switches to that panel, and clicking the active button collapses the side bar.
 
 Key features of the Tool Panel:
 
 * **Built-in panels**: Includes `Columns` (show/hide, reorder, row grouping and aggregates), `Filters` (column-level filtering) and `Edit` (bulk or single-row editing of selected records).
-* **Custom panels**: Add your own UI or summary content using a `Custom` panel with a `template`.
-* **Flexible layout**: Dock the side bar to the `Left` or `Right`, set its `width` and choose `Push` (resizes the Grid) or `Over` (overlays the Grid) display mode.
+* **Custom panels**: Render custom UI or summary content using a `Custom` panel with a `template`.
+* **Flexible layout**: Position the side bar on the `Left` or `Right`, set its `width` and choose `Push` (resizes the Grid) or `Over` (overlays the Grid) display mode.
 
 ## Enable the tool panel
 
-Set the `enableToolPanel` property to `true` and choose the panels to show in the `toolPanelSettings.toolPanels` property. The built-in panels are `Columns`, `Filters` and `Edit`. A `Custom` panel renders your own content through the `template` property.
+Set the `enableToolPanel` property to `true` and choose the panels to show in the `toolPanelSettings.toolPanels` property. The built-in panels are `Columns`, `Filters` and `Edit`. A `Custom` panel renders custom content through the `template` property.
 
-> The tool panel requires the **SideBar** module in addition to the modules of the panels you use. Inject the required modules using `ej.grids.Grid.Inject`.
+> The tool panel requires the **SideBar** module in addition to the modules of the enabled panels. Inject the required modules using `ej.grids.Grid.Inject`.
 
 | Panel | Required modules |
 |-------|------------------|
@@ -44,13 +44,9 @@ Each item in `toolPanels` is either the panel type name (for example `'Columns'`
 
 ## Columns and Filters panel
 
-The **Columns** panel lists the Grid columns with checkboxes. Clear a checkbox to hide a column and select it to show the column again.
+The **Columns** panel manages column visibility with checkboxes, and the **Filters** panel provides per-column filtering from the side bar.
 
-The **Filters** panel lists every filterable column. Expand a column, set the filter and apply it.
-
-To use them, add `Columns` and `Filters` to `toolPanels`, set `allowFiltering` to `true` and inject the `ColumnChooser` and `Filter` modules.
-
-The sample at the end of this section shows both panels with the options described below.
+Add `Columns` and `Filters` to `toolPanels`, set `allowFiltering` to `true` and inject the `ColumnChooser` and `Filter` modules.
 
 ### Reorder columns
 
