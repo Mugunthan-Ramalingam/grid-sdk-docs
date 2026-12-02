@@ -44,22 +44,22 @@ Each item in `toolPanels` is either the panel type name (for example `'Columns'`
 
 ## Columns and Filters panel
 
-The **Columns** panel manages column visibility with checkboxes, and the **Filters** panel provides per-column filtering from the side bar.
+The **Columns** panel lists every column with a checkbox. Clear a checkbox to hide the column and select it to show the column again. This lets users choose the columns they need without leaving the Grid.
 
-Add `Columns` and `Filters` to `toolPanels`, set `allowFiltering` to `true` and inject the `ColumnChooser` and `Filter` modules.
+The **Filters** panel lists the columns that can be filtered. Expanding a column shows its filter options, so users can narrow the records from the side bar instead of the column headers.
 
 ### Reorder columns
 
-Set `allowReordering` to `true` on the Grid and in `columnChooserSettings`, and inject the `Reorder` module. A drag handle appears beside each column in the panel; drag a column up or down to change its position in the Grid.
+The Columns panel shows a drag handle beside each column. Dragging a column up or down in the list changes its position in the Grid.
 
 ### Group and aggregate by drag and drop
 
-When the `Group` and `Aggregate` modules are injected and `allowGrouping` is `true`, the Columns panel also shows two drop areas below the column list:
+The Columns panel also has two drop areas below the column list:
 
-* **Row Groups** - drag a column here to group the Grid by that column. Remove the column from the area to ungroup it.
-* **Values** - drag a column here to add an aggregate for it, and choose the aggregate type (for example Sum or Average) from the menu on the item.
+* **Row Groups** - drop a column here to group the Grid by that column. Remove the column to ungroup.
+* **Values** - drop a column here to show an aggregate such as Sum or Average for it.
 
-The sample below shows both panels with reordering, row grouping and aggregates enabled.
+The sample below shows the Columns and Filters panels together.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -77,7 +77,7 @@ The sample below shows both panels with reordering, row grouping and aggregates 
 
 ## Edit panel
 
-The Edit panel updates the selected records. Select one or more rows, change a value in the panel and it is applied to all selected rows. To use it, set `editSettings.allowEditing` to `true`, set `isPrimaryKey` on a column, set `selectionSettings.type` to `Multiple`, add `Edit` to `toolPanels` and inject the `Edit` and `Selection` modules.
+The **Edit** panel changes records from the side bar. Select one or more rows in the Grid, change a value in the panel and the new value is applied to all selected rows. This is useful for updating many records at once.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -95,7 +95,7 @@ The Edit panel updates the selected records. Select one or more rows, change a v
 
 ## Custom panel
 
-Add an object with `type` set to `Custom` and provide the content in the `template` property. The `id` and `headerText` properties are optional.
+The **Custom** panel shows content defined by the application, such as a summary, notes or links. Add an object with `type` set to `Custom` and define the content in the `template` property. The `id` and `headerText` properties are optional.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
