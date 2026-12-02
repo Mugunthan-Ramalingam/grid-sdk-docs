@@ -10,7 +10,15 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # Tool Panel in ASP.NET MVC Grid
 
-The Tool Panel is a side bar in the Grid that gives quick access to column management, filtering, editing and custom content from a single place. Each panel opens from a button on the side bar.
+The Tool Panel is a collapsible side bar docked to the left or right edge of the Grid. It brings column management, filtering, record editing and custom content into one workspace so users can configure the Grid without opening separate dialogs or menus.
+
+Each panel appears as a tab button on the side bar. Clicking a button opens or switches to that panel, and clicking the active button collapses the side bar.
+
+Key features of the Tool Panel:
+
+* **Built-in panels**: Includes `Columns` (show/hide, reorder, row grouping and aggregates), `Filters` (column-level filtering) and `Edit` (bulk or single-row editing of selected records).
+* **Custom panels**: Add your own UI or summary content using a `Custom` panel with a `template`.
+* **Flexible layout**: Dock the side bar to the `Left` or `Right`, set its `width` and choose `Push` (resizes the Grid) or `Over` (overlays the Grid) display mode.
 
 ## Enable the tool panel
 
