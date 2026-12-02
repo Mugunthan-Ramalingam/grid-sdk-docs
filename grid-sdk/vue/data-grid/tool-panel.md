@@ -113,6 +113,3 @@ The **Custom** panel shows content defined by the application, such as a summary
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/vue/grid/tool-panel-cs3" %}
 
-## Related API
-
-For the complete list of members, see the [Grid API reference](https://ej2.syncfusion.com/vue/documentation/api/grid).

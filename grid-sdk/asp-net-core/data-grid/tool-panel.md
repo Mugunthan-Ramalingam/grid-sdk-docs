@@ -107,6 +107,3 @@ The **Custom** panel shows content defined by the application, such as a summary
 {% endhighlight %}
 {% endtabs %}
 
-## Related API
-
-For the complete list of members, see the [Grid API reference](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.Grids.Grid.html).
