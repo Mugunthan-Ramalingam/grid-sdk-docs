@@ -44,20 +44,22 @@ Each item in `toolPanels` is either the panel type name (for example `'Columns'`
 
 ## Columns and Filters panel
 
-The **Columns** panel lists every column with a checkbox. Clear a checkbox to hide the column and select it to show the column again. This lets users choose the columns they need without leaving the Grid.
+The **Columns** panel controls how the Grid layout is arranged. Users can choose which columns appear, change the column order and prepare grouped or summarized views of the data. This helps each user adjust the Grid to the task at hand without changing the application code.
 
-The **Filters** panel lists the columns that can be filtered. Expanding a column shows its filter options, so users can narrow the records from the side bar instead of the column headers.
+The **Filters** panel narrows the records shown in the Grid. It keeps all filter options in one place, so users can search for specific records without opening a filter menu on each column header.
+
+To use them, add `Columns` and `Filters` to `toolPanels`.
 
 ### Reorder columns
 
-The Columns panel shows a drag handle beside each column. Dragging a column up or down in the list changes its position in the Grid.
+Column reordering lets users place the most important columns first. Open the Columns panel and drag a column to a new position in the list. The Grid updates to match.
 
 ### Group and aggregate by drag and drop
 
-The Columns panel also has two drop areas below the column list:
+Grouping and aggregates let users summarize records without writing queries. The Columns panel provides two drop areas:
 
 * **Row Groups** - drop a column here to group the Grid by that column. Remove the column to ungroup.
-* **Values** - drop a column here to show an aggregate such as Sum or Average for it.
+* **Values** - drop a column here to show a summary such as Sum or Average for it.
 
 The sample below shows the Columns and Filters panels together.
 
