@@ -44,21 +44,21 @@ Each item in `toolPanels` is either the panel type name (for example `'Columns'`
 
 ## Columns and Filters panel
 
-The **Columns** panel controls how the Grid layout is arranged. Users can choose which columns appear, change the column order and prepare grouped or summarized views of the data. This helps each user adjust the Grid to the task at hand without changing the application code.
+The Columns tool panel provides tools for customizing the Data Grid layout and organizing data. Column visibility, grouping, aggregation, and column reordering are available from a single side bar panel.
 
-The **Filters** panel narrows the records shown in the Grid. It keeps all filter options in one place, so users can search for specific records without opening a filter menu on each column header.
+The Filters tool panel provides a single interface for managing Data Grid filters. It displays all filterable columns in one panel, making it possible to view, apply, and modify filters without opening individual column filter menus.
 
 To use them, add `Columns` and `Filters` to `toolPanels`.
 
 ### Reorder columns
 
-Column reordering lets users place the most important columns first. Open the Columns panel and drag a column to a new position in the list. The Grid updates to match.
+Column reordering places the most important columns first. Open the Columns panel and drag a column to a new position in the list. The Data Grid updates to match.
 
 ### Group and aggregate by drag and drop
 
-Grouping and aggregates let users summarize records without writing queries. The Columns panel provides two drop areas:
+Grouping and aggregates summarize records without writing queries. The Columns panel provides two drop areas:
 
-* **Row Groups** - drop a column here to group the Grid by that column. Remove the column to ungroup.
+* **Row Groups** - drop a column here to group the Data Grid by that column. Remove the column to ungroup.
 * **Values** - drop a column here to show a summary such as Sum or Average for it.
 
 The sample below shows the Columns and Filters panels together.
