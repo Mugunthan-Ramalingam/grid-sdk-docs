@@ -15,6 +15,8 @@ To get start quickly with WinForms DataGrid, you can check on this video:
 <style>#WinFormsDataGridVideoTutorial{width : 90% !important; height: 400px !important }</style>
 <iframe id='WinFormsDataGridVideoTutorial' src='https://www.youtube.com/embed/ShhjvfqfrxM'></iframe>
 
+N> In the video, we demonstrated the Toolbox in a .NET Framework sample, where Toolbox support is available. You cannot load Syncfusion or other third-party controls into the Toolbox for .NET Core samples. This is a framework limitation, as Microsoft does not provide Toolbox support for third-party controls in .NET Core.
+
 ## Assembly Deployment
 
 Refer [control dependencies](https://help.syncfusion.com/windowsforms/control-dependencies#sfdatagrid) section to get the list of assemblies or [NuGet package](https://help.syncfusion.com/windowsforms/installation/install-nuget-packages) needs to be added as reference to use the SfDataGrid control in any application.
