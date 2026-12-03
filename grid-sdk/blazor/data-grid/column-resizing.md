@@ -331,6 +331,33 @@ public class OrderDetails
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/hjhfWrWihrtoRpwi?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" %}
 
+## Resizing modes
+
+The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ResizeMode) property of the Blazor DataGrid controls how available width is distributed across columns. It accepts the `ResizeMode` enum values **Normal** and **Auto**. The default mode is **Normal**.
+
+1. **Normal mode**: Column widths are determined by their configured `Width` values or by content measurement when [AutoFit](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AutoFit) is enabled. The grid does not redistribute width between columns, so any unused space appears to the right of the last column. Manual resizing changes only the resized column.
+
+2. **Auto mode**: The grid proportionally redistributes available width across eligible columns during initial layout, after AutoFit, and when a column is manually resized. On initial layout, configured column widths are used as proportional starting weights. After AutoFit, any surplus width is distributed based on the measured widths. During manual resizing, changes are balanced across other eligible columns to preserve grid occupancy where possible.
+
+The following example uses the `Orders` data source and `OrderDetails` model from the first example, and sets the `ResizeMode` property to **Auto**:
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+@using Syncfusion.Blazor.Grids
+
+<SfGrid DataSource="@Orders" AllowResizing="true" ResizeMode="ResizeMode.Auto" Width="800">
+    <GridColumns>
+        <GridColumn Field=@nameof(OrderDetails.OrderID) HeaderText="Order ID" Width="100"></GridColumn>
+        <GridColumn Field=@nameof(OrderDetails.CustomerID) HeaderText="Customer ID" Width="150"></GridColumn>
+        <GridColumn Field=@nameof(OrderDetails.ShipCity) HeaderText="Ship City" Width="200"></GridColumn>
+        <GridColumn Field=@nameof(OrderDetails.ShipCountry) HeaderText="Ship Country" Width="150"></GridColumn>
+    </GridColumns>
+</SfGrid>
+{% endhighlight %}
+{% endtabs %}
+
+> Redistribution respects the `MinWidth` and `MaxWidth` constraints. Hidden columns and columns with `AllowResizing` set to **false** are excluded. If these constraints prevent the grid from using all available width, unused space or horizontal scrolling may remain. With frozen columns, redistribution applies across the frozen-left, movable, and frozen-right panes.
+
 ## Touch interaction
 
 The Blazor DataGrid supports touch interactions, enabling column resizing on mobile devices. Columns can be resized by tapping and dragging the floating handler, or adjusted using the column menu options.
